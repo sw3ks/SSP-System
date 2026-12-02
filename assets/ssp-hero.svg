@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+<title id="title">SSP-System — Synthetic Phonetic Plasticity System</title>
+<desc id="desc">Abstract dark navy and electric cyan sound-wave visualization representing phonetic learning and adaptive audio research.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#101e35"/><stop offset="1" stop-color="#142b46"/></linearGradient>
+  <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#39d5ff"/><stop offset=".55" stop-color="#7c8cff"/><stop offset="1" stop-color="#a58bff"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#24c9ee" stop-opacity=".24"/><stop offset="1" stop-color="#24c9ee" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="560" rx="34" fill="url(#bg)"/>
+<circle cx="1240" cy="250" r="340" fill="url(#glow)" filter="url(#blur)"/>
+<g opacity=".15" stroke="#9ac9e8"><path d="M0 100H1600M0 180H1600M0 260H1600M0 340H1600M0 420H1600"/><path d="M200 0V560M400 0V560M600 0V560M800 0V560M1000 0V560M1200 0V560M1400 0V560"/></g>
+<g transform="translate(1030 280)" fill="none" stroke="url(#wave)" stroke-linecap="round">
+  <path stroke-width="3" opacity=".25" d="M-420 0H420"/>
+  <path stroke-width="7" d="M-420 0h36l16-38 20 76 24-112 24 148 24-178 24 208 24-166 24 130 24-90 24 52h38l18-28 18 56 18-94 18 132 18-168 18 198 18-140 18 100 18-62 18 34h44l18-24 18 48 18-84 18 120 18-152 18 184 18-130 18 90 18-50 18 22h52"/>
+  <path stroke-width="2" opacity=".45" d="M-420 74c70-50 120-50 190 0s120 50 190 0 120-50 190 0 120 50 190 0"/>
+  <circle cx="0" cy="0" r="158" stroke-width="1.5" opacity=".35"/><circle cx="0" cy="0" r="206" stroke-width="1" opacity=".2"/>
+</g>
+<g transform="translate(1040 280)">
+  <circle r="68" fill="#0d2036" stroke="#49d8f5" stroke-width="2"/>
+  <circle r="48" fill="none" stroke="#8b9cff" stroke-width="1.5" opacity=".75"/>
+  <path d="M-26 0h14l10-22 14 44 12-22h12" fill="none" stroke="#e7fbff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="110" y="190" fill="#8ceaff" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="6">RESEARCH CONCEPT / 01</text>
+<text x="105" y="285" fill="#f4f8ff" font-family="Inter,Arial,sans-serif" font-size="78" font-weight="800" letter-spacing="-2">SSP-System</text>
+<text x="110" y="338" fill="#b9c9dc" font-family="Inter,Arial,sans-serif" font-size="26">Synthetic Phonetic Plasticity System</text>
+<rect x="110" y="390" width="430" height="48" rx="24" fill="#1d4260" stroke="#3ecfeb" stroke-opacity=".5"/>
+<circle cx="137" cy="414" r="6" fill="#67e5c2"/><text x="157" y="422" fill="#dff8ff" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="600" letter-spacing="1">EXPLORING ADAPTIVE PHONETIC LEARNING</text>
+</svg>
