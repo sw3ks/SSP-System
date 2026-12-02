@@ -1,46 +1,45 @@
-# High-Level System Architecture
+# System Architecture
 
-This document describes a proposed architecture for research planning. It is not a construction guide or validated engineering specification.
+![High-level SSP-System architecture](../assets/system-overview.svg)
+
+This document describes a proposed research architecture. It is not a construction guide or validated engineering specification.
 
 ## Functional layers
 
-### 1. Training content
-- Curated speech samples for selected phonetic contrasts.
-- Consistent prompts and response formats.
-- Metadata describing language, speaker, phonetic target, and recording conditions.
-
-### 2. Audio processing
-- A conventional playback path as the baseline.
-- An experimental signal-processing path for testing stochastic-resonance hypotheses.
-- Versioned processing configurations so that experiments can be reproduced.
-
-### 3. Audio delivery
-- Conventional headphones or speakers for baseline comparisons.
-- Bone-conduction audio as an optional comparison modality.
-- Delivery modality must be recorded for each experiment.
-
-### 4. Adaptive exercise logic
-- Collect learner responses and calculate task-level performance.
-- Select subsequent exercises using documented, reproducible rules.
-- Keep model-assisted recommendations separate from measured outcomes.
-- Do not claim an AI model exists until its implementation and evaluation are documented.
-
-### 5. Evaluation and data handling
-- Store only data needed for the research question.
-- Use informed consent and age-appropriate safeguards.
-- Define retention, access, and deletion policies before collecting participant data.
-- Report aggregate results and limitations.
+| Layer | Responsibility | Evidence / implementation status |
+|---|---|---|
+| Training content | Curated speech samples, phonetic labels, prompts, and metadata | Proposed |
+| Audio processing | Conventional baseline and isolated experimental audio conditions | Research plan only |
+| Audio delivery | Conventional playback and optional bone-conduction comparison | Proposed |
+| Adaptive exercise logic | Select practice items based on learner responses | A small deterministic Python baseline exists |
+| Evaluation and data handling | Measure performance and protect participant data | Protocol not yet implemented |
 
 ## Proposed signal flow
 
-1. Select a phonetic training item.
-2. Load the corresponding audio sample and metadata.
-3. Apply the assigned experimental audio condition, if any.
-4. Present the sample through the assigned playback modality.
-5. Record the learner's response.
-6. Calculate performance metrics.
-7. Select the next exercise according to a documented adaptation policy.
-8. Export de-identified evaluation data for analysis.
+```mermaid
+flowchart LR
+    A[Select phonetic item] --> B[Load sample + metadata]
+    B --> C[Choose assigned audio condition]
+    C --> D[Present through playback modality]
+    D --> E[Capture learner response]
+    E --> F[Calculate task metrics]
+    F --> G[Select next exercise]
+    G --> A
+```
+
+## Research cycle
+
+![Research cycle](../assets/research-cycle.svg)
+
+## Adaptive baseline
+
+The repository includes a transparent rule-based baseline in `src/ssp/adaptive.py`. It selects the contrast with the lowest observed accuracy. It is intentionally simple so that its behavior can be inspected and tested.
+
+It does not include:
+- a trained machine-learning model;
+- a learner profile database;
+- speech recognition or phoneme classification;
+- a validated learning strategy.
 
 ## Hardware status
 
@@ -51,7 +50,7 @@ The source also lists components associated with an electrical-stimulation subsy
 ## Open engineering questions
 
 - What audio format, sampling rate, and playback latency are required?
-- How will the audio conditions be calibrated and logged?
+- How will audio conditions be calibrated and logged?
 - How will the system synchronize prompts, playback, and response capture?
 - What objective criteria will determine whether adaptation is beneficial?
 - What privacy and security controls are required for learner data?
