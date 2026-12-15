@@ -142,3 +142,8 @@ Any audio-based study also needs an appropriate hearing-safety protocol, informe
 **SSP-System** · Research first. Measure carefully. Report honestly.
 
 </div>
+
+
+## Expanded software baseline
+
+The Python scaffold now also includes validated response records, per-contrast and overall descriptive metrics, a deterministic cold-start scheduler, and CSV/JSON exports. These are software utilities, not validated learning outcomes. See [API reference](docs/api-reference.md) and run `python examples/response_analysis.py` for a synthetic end-to-end example.
