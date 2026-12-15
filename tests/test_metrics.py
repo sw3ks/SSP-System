@@ -1,6 +1,11 @@
 import pytest
 
-from ssp.metrics import accuracy_by_contrast, overall_accuracy
+from ssp.metrics import (
+    accuracy_by_contrast,
+    macro_accuracy,
+    overall_accuracy,
+    summarize_by_contrast,
+)
 from ssp.models import PracticeResponse
 
 
@@ -38,3 +43,31 @@ def test_overall_accuracy_is_none_for_empty_input():
 def test_metrics_reject_untyped_values():
     with pytest.raises(TypeError):
         overall_accuracy([{"contrast_id": "A", "correct": True}])
+
+
+def test_per_contrast_summary_includes_counts():
+    result = summarize_by_contrast([
+        PracticeResponse("B", True),
+        PracticeResponse("A", False),
+        PracticeResponse("B", False),
+        PracticeResponse("B", True),
+    ])
+    assert [(item.contrast_id, item.correct, item.total) for item in result] == [
+        ("A", 0, 1),
+        ("B", 2, 3),
+    ]
+
+
+def test_macro_accuracy_weights_contrasts_equally():
+    responses = [
+        PracticeResponse("A", True),
+        PracticeResponse("A", True),
+        PracticeResponse("A", True),
+        PracticeResponse("B", False),
+    ]
+    assert overall_accuracy(responses) == 0.75
+    assert macro_accuracy(responses) == 0.5
+
+
+def test_macro_accuracy_is_none_for_empty_input():
+    assert macro_accuracy([]) is None
