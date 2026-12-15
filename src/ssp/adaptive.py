@@ -1,4 +1,4 @@
-"A small, deterministic baseline for selecting phonetic practice items.
+"""A small, deterministic baseline for selecting phonetic practice items.
 
 This is a teaching/demo component, not a trained AI model or validated learning
 algorithm. It ranks contrasts by observed accuracy and sample count only.
