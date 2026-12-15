@@ -71,3 +71,17 @@ def test_macro_accuracy_weights_contrasts_equally():
 
 def test_macro_accuracy_is_none_for_empty_input():
     assert macro_accuracy([]) is None
+
+
+def test_contrast_summary_rejects_zero_total():
+    from ssp.metrics import ContrastSummary
+
+    with pytest.raises(ValueError):
+        ContrastSummary("A", 0, 0)
+
+
+def test_contrast_summary_rejects_invalid_counts():
+    from ssp.metrics import ContrastSummary
+
+    with pytest.raises(ValueError):
+        ContrastSummary("A", 4, 3)
