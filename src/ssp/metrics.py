@@ -26,6 +26,18 @@ class ContrastSummary:
     correct: int
     total: int
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.contrast_id, str) or not self.contrast_id.strip():
+            raise ValueError("contrast_id must be a non-empty string")
+        if isinstance(self.correct, bool) or not isinstance(self.correct, int):
+            raise TypeError("correct must be an integer")
+        if isinstance(self.total, bool) or not isinstance(self.total, int):
+            raise TypeError("total must be an integer")
+        if self.total <= 0:
+            raise ValueError("total must be greater than zero")
+        if self.correct < 0 or self.correct > self.total:
+            raise ValueError("correct must be between zero and total")
+
     @property
     def accuracy(self) -> float:
         return self.correct / self.total
