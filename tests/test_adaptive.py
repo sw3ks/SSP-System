@@ -24,3 +24,15 @@ def test_tie_prefers_fewer_observations():
 def test_invalid_performance_is_rejected():
     with pytest.raises(ValueError):
         ContrastPerformance("A", 6, 5)
+
+
+@pytest.mark.parametrize("correct,total", [(True, 2), (1.5, 2), (1, False), (1, 2.0)])
+def test_performance_requires_integer_counts(correct, total):
+    with pytest.raises(TypeError):
+        ContrastPerformance("A", correct, total)
+
+
+@pytest.mark.parametrize("contrast_id", ["", "   ", None, 12])
+def test_contrast_id_must_be_non_empty_text(contrast_id):
+    with pytest.raises(ValueError):
+        ContrastPerformance(contrast_id, 1, 2)
